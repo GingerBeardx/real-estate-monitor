@@ -1,0 +1,7 @@
+.env
+*.db
+session.json
+__pycache__/
+*.pyc
+.venv/
+node_modules/

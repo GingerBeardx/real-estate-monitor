@@ -63,7 +63,7 @@ def create_scheduler() -> BackgroundScheduler:
     # Daily email digest
     scheduler.add_job(
         _run_digest,
-        trigger=CronTrigger(hour=DIGEST_HOUR, minute=5, timezone=TZ),
+        trigger=CronTrigger(hour=DIGEST_HOUR, minute=10, timezone=TZ),
         id="daily_digest",
         name="Daily email digest",
         replace_existing=True,

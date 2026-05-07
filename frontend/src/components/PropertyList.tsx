@@ -169,7 +169,9 @@ export default function PropertyList() {
                     <tr
                       key={p.id}
                       onClick={() => setSelected(p)}
-                      className="hover:bg-blue-50 cursor-pointer transition-colors"
+                      className={`cursor-pointer transition-colors ${
+                        p.favorite ? "bg-amber-50 hover:bg-amber-100" : "hover:bg-blue-50"
+                      }`}
                     >
                       <td className="px-4 py-3 font-medium text-gray-900 max-w-[180px] truncate">
                         {p.address || <span className="text-gray-400 italic">No address</span>}
@@ -188,11 +190,16 @@ export default function PropertyList() {
                       <td className="px-4 py-3 text-gray-600">{p.bathrooms ?? "—"}</td>
                       <td className="px-4 py-3 text-gray-600">{p.hoa_amount ? `$${p.hoa_amount}/mo` : "—"}</td>
                       <td className="px-4 py-3">
-                        {p.viewed ? (
-                          <span className="inline-block w-2 h-2 rounded-full bg-green-500" title="Viewed" />
-                        ) : (
-                          <span className="inline-block w-2 h-2 rounded-full bg-gray-300" title="Not viewed" />
-                        )}
+                        <div className="flex items-center gap-1.5">
+                          {p.viewed ? (
+                            <span className="inline-block w-2 h-2 rounded-full bg-green-500" title="Viewed" />
+                          ) : (
+                            <span className="inline-block w-2 h-2 rounded-full bg-gray-300" title="Not viewed" />
+                          )}
+                          {p.favorite ? (
+                            <span className="text-amber-400 text-sm leading-none" title="Favorite">★</span>
+                          ) : null}
+                        </div>
                       </td>
                     </tr>
                   ))}

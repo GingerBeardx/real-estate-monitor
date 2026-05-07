@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS properties (
     detractors      TEXT,
     hoa_amount      REAL,
     viewed          INTEGER DEFAULT 0,
+    favorite        INTEGER DEFAULT 0,
     visit_date      TEXT,
     overall_impressions TEXT,
     previous_price  REAL,
@@ -43,6 +44,11 @@ CREATE TABLE IF NOT EXISTS change_log (
 def init_db():
     with get_conn() as conn:
         conn.executescript(SCHEMA)
+        # Migrate existing DBs that predate the favorite column
+        try:
+            conn.execute("ALTER TABLE properties ADD COLUMN favorite INTEGER DEFAULT 0")
+        except Exception:
+            pass  # Column already exists
 
 
 @contextmanager
@@ -147,7 +153,7 @@ def update_property(property_id: int, data: dict):
     simple_fields = [
         "status", "address", "location", "bedrooms", "bathrooms",
         "sqft", "price", "draws", "detractors", "hoa_amount",
-        "viewed", "visit_date", "overall_impressions",
+        "viewed", "favorite", "visit_date", "overall_impressions",
     ]
     for f in simple_fields:
         if f in data:

@@ -13,6 +13,7 @@ export interface Property {
   detractors: string | null;
   hoa_amount: number | null;
   viewed: number;
+  favorite: number;
   visit_date: string | null;
   overall_impressions: string | null;
   previous_price: number | null;
@@ -36,6 +37,7 @@ export type PropertyUpdate = Partial<
     | "detractors"
     | "hoa_amount"
     | "viewed"
+    | "favorite"
     | "visit_date"
     | "overall_impressions"
   >

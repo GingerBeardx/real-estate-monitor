@@ -57,6 +57,16 @@ export default function PropertyCard({ property: initial, onUpdated, onDeleted, 
     }
   };
 
+  const handleToggleFavorite = async () => {
+    try {
+      const updated = await api.updateProperty(prop.id, { favorite: prop.favorite ? 0 : 1 });
+      setProp(updated);
+      onUpdated(updated);
+    } catch (e: any) {
+      setMsg(e.message);
+    }
+  };
+
   const handleMarkViewed = async () => {
     const today = new Date().toISOString().split("T")[0];
     try {
@@ -180,6 +190,17 @@ export default function PropertyCard({ property: initial, onUpdated, onDeleted, 
                 </a>
                 <button onClick={startEdit} className="text-sm border border-gray-200 px-3 py-1.5 rounded-lg hover:bg-gray-50">
                   Edit
+                </button>
+                <button
+                  onClick={handleToggleFavorite}
+                  title={prop.favorite ? "Remove from favorites" : "Mark as favorite"}
+                  className={`text-sm px-3 py-1.5 rounded-lg border transition-colors ${
+                    prop.favorite
+                      ? "bg-amber-50 border-amber-300 text-amber-600 hover:bg-amber-100"
+                      : "border-gray-200 text-gray-600 hover:bg-amber-50 hover:text-amber-500 hover:border-amber-200"
+                  }`}
+                >
+                  {prop.favorite ? "★ Favorite" : "☆ Favorite"}
                 </button>
                 {!prop.viewed && (
                   <button onClick={handleMarkViewed} className="text-sm border border-green-200 text-green-700 px-3 py-1.5 rounded-lg hover:bg-green-50">

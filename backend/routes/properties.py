@@ -23,6 +23,7 @@ class PropertyUpdate(BaseModel):
     detractors: Optional[str] = None
     hoa_amount: Optional[float] = None
     viewed: Optional[int] = None
+    favorite: Optional[int] = None
     visit_date: Optional[str] = None
     overall_impressions: Optional[str] = None
 

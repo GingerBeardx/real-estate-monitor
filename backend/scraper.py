@@ -63,6 +63,8 @@ def scrape_all_properties():
 
     properties = get_all_properties()
     for prop in properties:
+        if (prop.get("status") or "").lower() == "sold":
+            continue
         label = prop["address"] or prop["listing_url"][:60]
         print(f"  Scraping: {label}")
         try:
